@@ -1,0 +1,37 @@
+Original prompt (results modified many times after):
+
+write me code in html, vanilla javascript, and css (with bootstrap), to show the correlation between a decimal number and its binary equivalent, and allow clicking on each bit to toggle it between 0 and 1, and have the decimal number reflect the change. Also allow typing a decimal number and show the change in the binary/bit representation.​‌
+
+Also provide space by every bit to show an explanation of what each one represents (these will have custom definitions i will fill in, based on what each field represents in our Control Panel device. you can fill them with placeholder text).​‌
+
+Also allow the user the click a dropdown to select different version numbers of our Control Panel device, to change the definitions of the bit fields shown to the user.
+
+
+-----
+
+Other key comments/prompts (a complete standalone prompt is in a different txt file):
+
+
+Going forward, my build rules will be:
+
+✅ Always generate the entire HTML file
+✅ Never generate partial snippets unless explicitly requested
+✅ Preserve all existing functionality unless specifically asked to remove it
+✅ Use sequential filenames:
+control_panel_bit_viewer_009.html
+control_panel_bit_viewer_010.html
+etc.
+✅ Keep the source fully human-readable and properly indented
+✅ Never minify HTML/CSS/JS
+✅ Base future changes on the last working build to avoid regressions
+✅ Verify that existing firmware definitions and preset lists remain intact before generating the next build
+✅ Keep all firmware versions:
+7.00
+7.01
+7.02
+7.03
+7.04
+7.07
+7.10
+7.11
+7.12

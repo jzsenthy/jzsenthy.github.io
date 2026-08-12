@@ -1,0 +1,405 @@
+Generate a COMPLETE, STANDALONE, SINGLE-FILE HTML application named:
+
+Panel Mode Bit Flipper
+
+Requirements:
+
+GENERAL
+- Output ONE complete HTML file.
+- Do not output partial code, snippets, placeholders, pseudocode, or abbreviated sections.
+- Include all HTML, CSS, and JavaScript in the same file.
+- Use Bootstrap 5.3.3 via CDN.
+- Use Bootstrap dark mode:
+    <html lang="en" data-bs-theme="dark">
+- Generate properly indented, human-readable code.
+- Never minify the code.
+- Filename should be:
+    control_panel_bit_viewer_XXX.html
+  where XXX is a build number.
+- Build number should be incremented for each new build.
+- Do not use filenames containing:
+    final
+    latest
+    timestamp
+    datetime
+
+PURPOSE
+This tool is used to decode and modify the 16-bit Panel Mode value (menu item 102) used by LDS/POLD control panels.
+
+LAYOUT
+
+Header:
+    Panel Mode Bit Flipper
+
+Controls:
+    Firmware dropdown
+    Preset dropdown
+    Help text:
+        ⭐ = Recommended setting
+    Panel Mode / Decimal Value numeric input
+
+Binary Representation section:
+    Title:
+        Binary Representation
+
+    Inside a bordered panel display three aligned rows:
+
+        Val:
+        Bit:
+        Mask:
+
+    All rows must remain inside the same box.
+
+BIT DISPLAY
+
+Requirements:
+- 16 bits displayed.
+- Bit 15 on the left.
+- Bit 0 on the right.
+- Each bit is individually clickable.
+- Clicking a bit toggles it.
+- Bit labels appear directly below corresponding bit values.
+- Mask values appear directly below corresponding bit labels.
+- Group bits visually into groups of 4 using additional spacing between:
+    bit12 / bit11 boundary
+    bit8 / bit7 boundary
+    bit4 / bit3 boundary
+
+Example layout:
+
+Val:  [0][0][0][0]   [0][0][1][1]   [1][1][1][0]   [1][0][1][0]
+Bit:   15 14 13 12    11 10  9  8    7  6  5  4    3  2  1  0
+Mask:32768 ...4096   2048...256     128...16        8...1
+
+Binary buttons:
+- Larger than table buttons.
+- Easy to click.
+- Green when enabled.
+- Gray when disabled.
+
+TABLE
+
+Columns:
+
+Bit
+Mask
+Current
+Enabled
+Description
+
+Keep Mask column.
+
+Current column:
+- small toggle button
+- displays:
+    0
+    1
+- clicking toggles the bit
+
+Enabled column:
+- ✅
+- ❌
+
+Table style:
+- Compact row height.
+- Small button height.
+- Tight vertical spacing.
+
+ACTIVE FEATURES
+
+Move Active Features below the table.
+
+Display:
+
+Active Features
+
+Then list all currently enabled features:
+
+✅ feature name
+✅ feature name
+✅ feature name
+
+Do NOT include stars in feature names.
+
+FIRMWARE SUPPORT
+
+Supported versions:
+
+7.00
+7.01
+7.02
+7.03
+7.04
+7.07
+7.10
+7.11
+7.12
+
+Do NOT include:
+
+7.05
+7.06
+7.08
+7.09
+
+BIT DEFINITIONS
+
+Firmware 7.00-7.03:
+
+Bit 0:
+    POLD Only Mode
+
+Bit 1:
+    Signal Output on Alarm
+
+Bit 2:
+    Signal Output when Valve Off
+
+Bit 3:
+    Inhibit Signal Output Alarm
+
+Bit 4:
+    Panel Communication Mode (Alarm Panel / Valve)
+
+Bit 5:
+    POLD Alarms During Standby
+
+Bit 6:
+    WiFi Enabled
+
+Bit 7:
+    New Screen Orientation
+
+Bit 8:
+    Web / Scene Schedule Override Icon
+
+Bit 9:
+    Reboot Every 24 Hours
+
+Bits 10-15:
+    Unused / Not Defined
+
+Firmware 7.04-7.07:
+
+Same as above plus:
+
+Bit 10:
+    Wired LDS Valve Control
+
+Bits 11-15:
+    Unused / Not Defined
+
+Firmware 7.10:
+
+Same as 7.07 plus:
+
+Bit 11:
+    Dual LDS Cold/Hot
+
+Bit 12:
+    Dual LDS Hot/Cold
+
+Bits 13-15:
+    Unused / Not Defined
+
+Firmware 7.11:
+
+Bit 0:
+    Legacy POLD Mode
+
+Bit 1:
+    Signal Output on Alarm
+
+Bit 2:
+    Signal Output when Valve Off
+
+Bit 3:
+    Inhibit Signal Output Alarm
+
+Bit 4:
+    API Position (Alarm Panel / Valve)
+
+Bit 5:
+    POLD Alarm During Standby
+
+Bit 6:
+    WiFi Enabled
+
+Bit 7:
+    New Screen Orientation
+
+Bit 8:
+    Display Temperature in Fahrenheit
+
+Bit 9:
+    Reboot Every 24 Hours
+
+Bit 10:
+    Wired LDS
+
+Bit 11:
+    Dual LDS Cold/Hot
+
+Bit 12:
+    Dual LDS Hot/Cold
+
+Bit 13:
+    Soft AP Enabled
+
+Bit 14:
+    Include secondsSinceLastCheckin in API POST
+
+Bit 15:
+    Web Server Enabled
+
+Firmware 7.12:
+
+Same as 7.11 except:
+
+Bit 14:
+    Include secondsSinceLastCheckin API Data
+
+PRESETS
+
+7.00
+
+Default (96) ⭐
+Value:
+96
+
+Recommended:
+YES
+
+7.01
+
+Default (96)
+
+New Screen (224) ⭐
+
+Recommended:
+224
+
+7.02
+
+Default (490) ⭐
+
+Old Screen (362)
+
+Old, POLD-Only (363)
+
+Recommended:
+490
+
+7.03
+
+Default (POLD) (491)
+
+24h Reboot (LDS) (1002) ⭐
+
+24h Reboot (POLD) (1003)
+
+24h (LDS) Old Screen (874)
+
+24h (POLD) Old Screen (875)
+
+Recommended:
+1002
+
+7.04
+
+Default (LDS) (1002) ⭐
+
+Recommended:
+1002
+
+7.07
+
+Default (LDS) (1002) ⭐
+
+POLD-Only (1003)
+
+POLD-Only w/ Valve Control (1019)
+
+Wired LDS (2026)
+
+Recommended:
+1002
+
+7.10
+
+Default (Dual LDS Wired) (4074) ⭐
+
+Dual LDS Wired (H/C) (6122)
+
+Wireless CP Dual LDS (C/H) (3050)
+
+Wireless CP Dual LDS (H/C) (5098)
+
+Recommended:
+4074
+
+7.11
+
+Default (LDS) (17386) ⭐
+
+LDS Legacy-POLD Mode (No T/H) (17387)
+
+Wired (Single or Dual LDS) (18410)
+
+Legacy POLD Mode (Wired LDS) (18411)
+
+POLD-Only with Valve Control (17406)
+
+Recommended:
+17386
+
+7.12
+
+Default (LDS) (1002) ⭐
+
+LDS Legacy-POLD Mode (No T/H) (1003)
+
+Wired (Single or Dual LDS) (2026)
+
+Legacy POLD Mode (Wired LDS) (2027)
+
+POLD-Only with Valve Control (1022)
+
+Recommended:
+1002
+
+DROPDOWN STAR RULES
+
+- Recommended presets must display:
+    ⭐
+  at the VERY END of the displayed preset title.
+- Example:
+    Default (LDS) (1002) ⭐
+- Never place the star at the beginning.
+- Do not display stars anywhere else in the UI.
+
+INITIALIZATION
+
+On firmware change:
+
+1. Load all presets for that firmware.
+2. Automatically select the FIRST recommended preset.
+3. Load its value.
+4. Update:
+    decimal value
+    binary display
+    table
+    active features
+
+Editing the decimal value:
+- updates all displays immediately.
+
+Toggling bits:
+- updates decimal value
+- updates binary display
+- updates table
+- updates active features
+
+OUTPUT REQUIREMENT
+
+Generate the FULL HTML

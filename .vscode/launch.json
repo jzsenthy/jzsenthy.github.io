@@ -6,42 +6,34 @@
     "configurations": [
 
         {
+            "name": "firefoxLaunch pfp index.html",
+            "type": "firefox",
+            "request": "launch",
+            "reAttach": true,
+            "file": "${workspaceFolder}/pfp/index.html"
+        }
+        {
+            "name": "Chrome",
+            "request": "launch",
+            "type": "pwa-chrome",
+            "sourceMaps": true,
+            "url": "http://localhost:8080",
+            "file": "${workspaceFolder}/pfp/index.html"
+        },
+        {
             "name": "Chrome random index",
             "request": "launch",
             "type": "pwa-chrome",
             "sourceMaps": true,
             "url": "http://localhost:8080",
-            "file": "c:\\Ayato\\Work\\programming\\javascript\\PFP\\jzsenthy.github.io\\random\\index.html"
+            "file": "${workspaceFolder}/random/index.html"
         },
         {
-            "name": "Home Chrome",
-            "request": "launch",
-            "type": "pwa-chrome",
-            "sourceMaps": true,
-            "url": "http://localhost:8080",
-            "file": "c:\\Ayato\\Work\\programming\\javascript\\PFP\\jzsenthy.github.io\\pfp\\index.html"
-        },
-        {
-            "name": "Home Open index.html",
+            "name": "Open pfp index.html",
             "type": "pwa-chrome",
             "request": "launch",
             "sourceMaps": true,
-            "file": "c:\\Ayato\\Work\\programming\\javascript\\PFP\\jzsenthy.github.io\\pfp\\index.html"
-        },
-        {
-            "name": "Work Chrome",
-            "request": "launch",
-            "type": "pwa-chrome",
-            "sourceMaps": true,
-            "url": "http://localhost:8080",
-            "file": "C:\\Users\\Warehouse13\\OneDrive - Sentinel Hydrosolutions\\Documents\\_Jake\\programming\\javascript\\jzsenthy.github.io\\pfp\\index.html"
-        },
-        {
-            "name": "Work Open index.html",
-            "type": "pwa-chrome",
-            "request": "launch",
-            "sourceMaps": true,
-            "file": "C:\\Users\\Warehouse13\\OneDrive - Sentinel Hydrosolutions\\Documents\\_Jake\\programming\\javascript\\jzsenthy.github.io\\pfp\\index.html"
+            "file": "${workspaceFolder}/pfp/index.html"
         },
         {
             "name": "Launch Chrome Webserver",
@@ -63,9 +55,13 @@
             "request": "launch",
             "type": "vscode-edge-devtools.debug",
             "url": ""
-        }
+        },
+        {
+            "name": "Launch Integrated Browser panelmode",
+            "request": "launch",
+            "type": "editor-browser",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}/panelmode/index.html"
+        },
     ]
 }
-//"file": "c:\\Ayato\\Work\\programming\\javascript\\PFP\\jzsenthy.github.io\\pfp\\index.html"
-//"file": "c:\\Ayato\\Work\\programming\\javascript\\PFP\\jzsenthy.github.io\\pfp\\index.html"
-// Work address:  C:\Users\Warehouse13\OneDrive - Sentinel Hydrosolutions\Documents\_Jake\programming\javascript\jzsenthy.github.io\pfp
